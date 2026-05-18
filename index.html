@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff7ed">
+    <title>Melb 吃什么</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <p>Melb 吃什么</p>
+        </div>
+        <div class="hero-grid">
+          <div>
+            <h1>筛一下，让今天的饭自己出现。</h1>
+            <p class="hero-copy">给墨尔本中国留学生用的吃饭抽签器。先按地区、预算、口味、场景缩小范围，再随机决定一家。</p>
+          </div>
+          <div class="visual-card" aria-label="餐厅抽签视觉图">
+            <div class="plate">
+              <div class="plate-core">?</div>
+              <div class="dish-dot dot-a"></div>
+              <div class="dish-dot dot-b"></div>
+              <div class="dish-dot dot-c"></div>
+              <div class="dish-dot dot-d"></div>
+            </div>
+            <div class="ticket ticket-one">UniMelb</div>
+            <div class="ticket ticket-two">CBD</div>
+            <div class="ticket ticket-three">下课快吃</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tool-panel" aria-labelledby="filters-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">STEP 1</p>
+            <h2 id="filters-title">先筛选</h2>
+          </div>
+          <button class="ghost-button" id="resetBtn" type="button">清空</button>
+        </div>
+
+        <div class="filter-group" data-filter-group="areas">
+          <div class="group-title">地区</div>
+          <div class="chip-grid" id="areaChips"></div>
+        </div>
+
+        <div class="filter-group" data-filter-group="budgets">
+          <div class="group-title">预算</div>
+          <div class="chip-grid" id="budgetChips"></div>
+        </div>
+
+        <div class="filter-group" data-filter-group="cuisines">
+          <div class="group-title">想吃什么</div>
+          <div class="chip-grid" id="cuisineChips"></div>
+        </div>
+
+        <div class="filter-group" data-filter-group="scenes">
+          <div class="group-title">场景</div>
+          <div class="chip-grid" id="sceneChips"></div>
+        </div>
+
+        <div class="actions-row">
+          <button class="primary-button" id="drawBtn" type="button">
+            <span>帮我抽一家</span>
+          </button>
+          <p id="matchCount" class="match-count">正在载入餐厅库</p>
+        </div>
+      </section>
+
+      <section class="result-panel" id="resultPanel" aria-live="polite">
+        <div class="empty-state">
+          <p class="eyebrow">STEP 2</p>
+          <h2>结果会出现在这里</h2>
+          <p>先选几个条件，或者直接抽。第一版餐厅库是种子数据，带有确认状态，方便后续实地或电话核对。</p>
+        </div>
+      </section>
+
+      <section class="library-panel" aria-labelledby="library-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">DATA</p>
+            <h2 id="library-title">当前餐厅库</h2>
+          </div>
+          <span id="libraryCount" class="count-badge"></span>
+        </div>
+        <div class="restaurant-list" id="restaurantList"></div>
+      </section>
+    </main>
+
+    <script src="restaurants.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
